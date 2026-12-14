@@ -1,10 +1,9 @@
 import { createServer } from "node:http";
 const PORT = 3000;
 createServer((req, res) => {
-  //   if (req.method === "GET" && req.url === "/") {
-  // Décomposition
-  const { method, url } = req;
+  const { method, url } = req; // Décomposition d'un objet
   if (method === "GET" && url === "/") {
+    // idem que de faire  if (req.method === "GET" && req.url === "/") {
     res.write("<h1>Hello</h1>");
     res.write("<h2>World</h2>");
     res.end();
