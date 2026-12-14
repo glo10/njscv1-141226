@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button>Cliquez-moi</button>
+    <script>
+      const btn = document.querySelector("button");
+      btn.addEventListener("click", function () {
+        console.log("click fn classique", this);
+      });
+      btn.addEventListener("click", () => {
+        console.log("click fn arrow", this);
+        if(this.innerText === 'Cliquez-moi') {
+            console.log('Jamais atteint')
+        } else {
+            console.log('Toujours dans le else')
+        }
+      });
+    </script>
+  </body>
+</html>
