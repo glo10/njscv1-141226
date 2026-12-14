@@ -15,6 +15,7 @@ p2.then(function (result) {
   .catch(function (error) {
     return `Résultat depuis catch de P2 : ${error}`;
   })
+  // Attention s'exécute qu'on passe dans le then() ou catch() précédent car return dans la promesse invoque la méthode resolve()
   .then(function (final) {
     console.log("Résultat final", final);
   });
