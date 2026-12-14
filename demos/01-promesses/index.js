@@ -14,3 +14,18 @@ p1.then(function (data) {
 }).catch(function (error) {
   console.error("Error reject", error);
 });
+
+const p2 = p1
+const p3 = p2.then(function(result) {
+    return `Résultat depuis P2 : ${result}`
+}).catch(function (error) {
+   return `Erreur depuis P2 : ${error}`
+});
+
+p3.then(function(final) {
+    console.log('P3', final)
+}).catch(function (finalError) {
+  console.error("P3 erreur", finalError);
+});
+
+
