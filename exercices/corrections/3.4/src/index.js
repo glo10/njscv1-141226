@@ -25,7 +25,9 @@ createServer(OPTIONS, (req, res) => {
 
   if (url.startsWith("/img/")) {
     /**
-     * const ext = path.extname(imgPath).toLowerCase();
+     * Gestion plus précise de MIME_TYPE des images
+     * import { extname } from 'node:path'
+     * const ext = extname(imgPath).toLowerCase();
      * const MIME_TYPES = {
         '.jpg': 'image/jpeg',
         '.jpeg': 'image/jpeg',
