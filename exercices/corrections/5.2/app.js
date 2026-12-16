@@ -18,6 +18,19 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+/**
+* Vérification id portée globale pour toutes les routes qui ont un param dynamique nommée :id
+*   mais attention c'est dangereux à cause des collisions possibles avec les routes similaires
+app.param('id', async (req, res, next, id) => {
+  if (!/^\d+$/.test(id)) {
+    next(new Error('id must be a number > 0'))
+  } else {
+    next()
+}
+});
+*/
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
