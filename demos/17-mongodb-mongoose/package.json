@@ -1,0 +1,19 @@
+{
+  "name": "17-mongodb-mongoose",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "mg": "node --watch demo-mongodb.js",
+    "mgs": "node --watch demo-mongoose.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "mongodb": "^7.10.1",
+    "mongoose": "^9.13.6"
+  }
+}
