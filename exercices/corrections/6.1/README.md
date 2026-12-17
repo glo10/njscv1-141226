@@ -402,11 +402,11 @@ export default model(
     "mongoose": "^9.13.1"
   },
   "devDependencies": {
-    "cypress": "^16.5.0",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
   }
 }
+
 ```
 
 #### `exercices/corrections/6.1/repositories/generic-repository.js`
