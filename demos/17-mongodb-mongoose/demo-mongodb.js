@@ -13,12 +13,12 @@ try {
   const db = client.db("demos");
   const productCollection = db.collection("products");
   // CREATE
-  await productCollection.insertOne({
+  const newOneProduct = await productCollection.insertOne({
     reference: "ref-1",
     description: "desc-1",
     price: 10,
   });
-  await productCollection.insertMany([
+  const newManyProducts = await productCollection.insertMany([
     {
       name: "product-2",
       description: "desc-2",
@@ -37,15 +37,21 @@ try {
   ]);
   // READ
   // .find() ne retourne pas directement les données (il retourne un pointer)
-  await productCollection.find().toArray(); // toArray() à partir du pointer récupère les données
-  await productCollection.find({ price: 10 }).toArray();
+  const products = await productCollection.find().toArray(); // toArray() à partir du pointer récupère les données
+  const productsPrice10 = await productCollection.find({ price: 10 }).toArray();
   // UPDATE
-  await productCollection.updateOne(
+  const updateOneProduct = await productCollection.updateOne(
     { name: "product-3" },
     { $set: { supplier: "Danone", stock: 100 } },
   );
   // DELETE
-  await productCollection.deleteOne({ name: "product-2" });
+  const deleteOneProduct = await productCollection.deleteOne({
+    name: "product-2",
+  });
+  console.log("CREATE", newOneProduct, newManyProducts);
+  console.log("READ", products, productsPrice10);
+  console.log("UPDATE", updateOneProduct);
+  console.log("DELETE", deleteOneProduct);
 } catch (error) {
   console.log("Error connexion Mongo", error);
 }
