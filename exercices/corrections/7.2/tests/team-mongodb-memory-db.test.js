@@ -8,7 +8,7 @@ import { randomName, randomId } from "../utils.js";
 
 let conn;
 // ici démarre une vrai base de données MongoDB en mémoire
-describe("Testing routes /teams (mongodb-memory-server)", () => {
+describe("Testing routes /v3/teams (mongodb-memory-server)", () => {
   let mongoServer;
   // Arrange : initialisation de la base de données en mémoire avant de lancer les tests
   beforeAll(async () => {
@@ -38,33 +38,33 @@ describe("Testing routes /teams (mongodb-memory-server)", () => {
     }
   });
 
-  describe("Testing GET /teams", () => {
-    it("Should have status 200 when GET /teams", async () => {
-      await request(app).get("/teams").expect(200);
+  describe("Testing GET /v3/teams", () => {
+    it("Should have status 200 when GET /v3/teams", async () => {
+      await request(app).get("/v3/teams").expect(200);
     });
 
-    it("Should have JSON content when GET /teams", async () => {
-      await request(app).get("/teams").expect("Content-Type", /json/);
+    it("Should have JSON content when GET /v3/teams", async () => {
+      await request(app).get("/v3/teams").expect("Content-Type", /json/);
     });
 
     it("Should have an array as response", async () => {
-      const res = await request(app).get("/teams");
+      const res = await request(app).get("/v3/teams");
       expect(Array.isArray(res.body)).toBeTruthy();
     });
 
-    it("Should have contains 2 teams when GET /teams", async () => {
-      const { body } = await request(app).get("/teams");
+    it("Should have contains 2 teams when GET /v3/teams", async () => {
+      const { body } = await request(app).get("/v3/teams");
       expect(body).toHaveLength(2);
     });
   });
 
-  describe("Testing GET /teams/:id", () => {
-    it("Should have status equals to 400 when id is not a number from GET /teams/ko", async () => {
-      await request(app).get("/teams/ko").expect(400);
+  describe("Testing GET /v3/teams/:id", () => {
+    it("Should have status equals to 400 when id is not a number from GET /v3/teams/ko", async () => {
+      await request(app).get("/v3/teams/ko").expect(400);
     });
 
-    it("Should have a team with _id, id, name, country attributs from body when GET /teams/1", async () => {
-      const { body } = await request(app).get("/teams/1");
+    it("Should have a team with _id, id, name, country attributs from body when GET /v3/teams/1", async () => {
+      const { body } = await request(app).get("/v3/teams/1");
       expect(Object.keys(body)).toEqual([
         "_id",
         "id",
@@ -74,48 +74,48 @@ describe("Testing routes /teams (mongodb-memory-server)", () => {
     });
   });
 
-  describe("Testing POST /teams", () => {
-    it("Should have status 201 when POST /teams", async () => {
+  describe("Testing POST /v3/teams", () => {
+    it("Should have status 201 when POST /v3/teams", async () => {
       const name = randomName(5);
       await request(app)
-        .post("/teams")
+        .post("/v3/teams")
         .send({ name, country: "France" })
         .expect(201);
     });
 
-    it("Should have an new team object with _id when POST /teams", async () => {
+    it("Should have an new team object with _id when POST /v3/teams", async () => {
       const { body } = await request(app)
-        .post("/teams")
+        .post("/v3/teams")
         .send({ name: randomName(4), country: "UK" });
       expect(body._id).toBeDefined();
     });
 
-    it("Should have a valid 24-hex _id when POST /teams", async () => {
+    it("Should have a valid 24-hex _id when POST /v3/teams", async () => {
       const name = randomName();
       const { body } = await request(app)
-        .post("/teams")
+        .post("/v3/teams")
         .send({ id: randomId(), name, country: "Italy" });
       expect(body._id).toMatch(/^[0-9a-fA-F]{24}$/);
     });
 
-    describe("Testing POST /teams duplicate id or name", () => {
-      it("Should have an error duplicate id when insert twice the same id from POST /teams", async () => {
+    describe("Testing POST /v3/teams duplicate id or name", () => {
+      it("Should have an error duplicate id when insert twice the same id from POST /v3/teams", async () => {
         await request(app)
-          .post("/teams")
+          .post("/v3/teams")
           .send({ name: randomName(), country: "Spain" });
         const { body } = await request(app)
-          .post("/teams")
+          .post("/v3/teams")
           .send({ name: randomName(), country: "France" });
         expect(body.success).toBeFalsy();
       });
 
-      it("Should have an error duplicate name when insert twice the same name from POST /teams", async () => {
+      it("Should have an error duplicate name when insert twice the same name from POST /v3/teams", async () => {
         const name = randomName();
         await request(app)
-          .post("/teams")
+          .post("/v3/teams")
           .send({ name, country: "France" });
         const { body } = await request(app)
-          .post("/teams")
+          .post("/v3/teams")
           .send({ name, country: "France" });
         expect(body.success).toBeFalsy();
       });

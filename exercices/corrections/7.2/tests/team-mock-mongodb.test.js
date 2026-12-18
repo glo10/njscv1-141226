@@ -13,13 +13,13 @@ vi.mock("../../6.1/repositories/index.js", () => ({
   },
 }));
 
-describe("Testing routes /teams (mocked)", () => {
+describe("Testing routes /v3/teams (mocked)", () => {
   beforeEach(() => {
     // nettoyage pour virer tous les doublures avant chaque nouveau test, évite les collisions entre les tests
     vi.clearAllMocks();
   });
 
-  it("GET /teams should got a collection of teams as JSON content with status 200 ", async () => {
+  it("GET /v3/teams should got a collection of teams as JSON content with status 200 ", async () => {
     const fakeTeams = [
       {
         _id: "65f1a2b3c4d5e6f7a8b9c0d1",
@@ -31,7 +31,7 @@ describe("Testing routes /teams (mocked)", () => {
     ];
     teamRepository.findAll.mockResolvedValue(fakeTeams);
 
-    const res = await request(app).get("/teams");
+    const res = await request(app).get("/v3/teams");
     // Ici comme il s'agit d'une simulation, on peut tolérer plusieurs assertions
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toMatch(/json/);
@@ -39,12 +39,12 @@ describe("Testing routes /teams (mocked)", () => {
     expect(teamRepository.findAll).toHaveBeenCalledTimes(1);
   });
 
-  it("GET /teams/ko should return status 400 because id is invalid", async () => {
-    const res = await request(app).get("/teams/ko");
+  it("GET /v3/teams/ko should return status 400 because id is invalid", async () => {
+    const res = await request(app).get("/v3/teams/ko");
     expect(res.status).toBe(400);
   });
 
-  it("POST /teams should create a new team and return status 201", async () => {
+  it("POST /v3/teams should create a new team and return status 201", async () => {
     const lyon = {
       _id: "65f1a2b3c4d5e6f7a8b9c0d2",
       id: 2,
@@ -55,7 +55,7 @@ describe("Testing routes /teams (mocked)", () => {
     teamRepository.save.mockResolvedValue(lyon);
 
     const res = await request(app)
-      .post("/teams")
+      .post("/v3/teams")
       .set("Accept", "application/json")
       .send({ name: "Lyon", country: "France" });
 
@@ -69,25 +69,25 @@ describe("Testing routes /teams (mocked)", () => {
     ]);
   });
 
-  it("POST /teams should have MongoDB error (code 11000) duplicate id", async () => {
+  it("POST /v3/teams should have MongoDB error (code 11000) duplicate id", async () => {
     const duplicateError = new Error("Duplicate key");
     duplicateError.code = 11000;
     teamRepository.save.mockRejectedValue(duplicateError);
 
     const res = await request(app)
-      .post("/teams")
+      .post("/v3/teams")
       .send({ id: 1, name: "Marseille", country: "France" });
 
     expect(res.body.success).toBeFalsy();
   });
 
-  it("POST /teams should have MongoDB error (code 11000) duplicate name", async () => {
+  it("POST /v3/teams should have MongoDB error (code 11000) duplicate name", async () => {
     const duplicateError = new Error("Duplicate key");
     duplicateError.code = 11000;
     teamRepository.save.mockRejectedValue(duplicateError);
 
     const res = await request(app)
-      .post("/teams")
+      .post("/v3/teams")
       .send({ id: 3, name: "PSG", country: "France" });
 
     expect(res.body.success).toBeFalsy();
