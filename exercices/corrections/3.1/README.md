@@ -18,7 +18,7 @@ npm run dev
 
 <!-- AUTO-GENERATED -->
 
-### exercices/corrections/3.1/
+### exercices/corrections/3.1
 
 #### `exercices/corrections/3.1/data.mjs`
 
@@ -37,6 +37,24 @@ export const HTML = `<!DOCTYPE html>
 `;
 ```
 
+#### `exercices/corrections/3.1/files.js`
+
+```javascript
+import { writeFile, readFile } from "node:fs/promises";
+import { HTML } from "./data.mjs";
+
+export async function myWriteFile(filename="index.html", content = HTML) {
+    return writeFile(filename, content)
+    .then(() => `${filename} created`)
+    .catch(() => `Can't write ${filename}`);
+}
+
+export async function myReadFile(filename="index.html", options = { encoding: "utf-8" }) {
+    return readFile(filename, options)
+};
+
+```
+
 #### `exercices/corrections/3.1/index.html`
 
 ```html
@@ -53,21 +71,24 @@ export const HTML = `<!DOCTYPE html>
 </html>
 ```
 
-#### `exercices/corrections/3.1/index.mjs`
+#### `exercices/corrections/3.1/index.js`
 
 ```javascript
-import { readFile } from "node:fs";
-import { writeFile } from "node:fs/promises";
-import { HTML } from "./data.mjs";
+import { createServer } from "node:http";
+import { myReadFile } from "./files.js";
 
-await writeFile("index.html", HTML)
-  .then(() => console.log("écriture OK"))
-  .catch((err) => console.error("Can't write index.html", err));
-
-readFile("index.html", { encoding: "utf-8" }, (err, data) => {
-  if (!err) console.info("index.html", data);
-  else console.error("can't read index.html", err);
-});
+createServer((req, res) => {
+  const { method, url } = req;
+  if (method === "GET" && url === "/") {
+    myReadFile('./index.html')
+    .then((content) => {
+      res.end(content);
+    });
+    // res.end('Hello')
+  } else {
+    res.end("NOT FOUND");
+  }
+}).listen(3100);
 
 ```
 
@@ -84,7 +105,8 @@ readFile("index.html", { encoding: "utf-8" }, (err, data) => {
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "type": "module"
 }
 
 ```

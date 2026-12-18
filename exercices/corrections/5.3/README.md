@@ -396,11 +396,11 @@ export async function update(id, newData) {
     "express": "^5.3.0"
   },
   "devDependencies": {
-    "cypress": "^16.6.0",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
   }
 }
+
 ```
 
 #### `exercices/corrections/5.3/routes/games.js`
@@ -472,7 +472,6 @@ import express from "express";
 import { checkIdMiddleware, validateTeamMiddleware } from "../middlewares/team-middleware.js";
 import { findAll, findOne, save } from "../controllers/teams-controller.js";
 const teamsRouter = express.Router();
-
 teamsRouter.get("/", findAll);
 teamsRouter.get("/:id", checkIdMiddleware, findOne);
 teamsRouter.post("/", validateTeamMiddleware, save);
